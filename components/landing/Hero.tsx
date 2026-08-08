@@ -6,7 +6,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { assetRegistry } from '@/lib/assets';
 import { ScallopButton } from '@/components/ui/ScallopButton';
 
-const heroBackground = assetRegistry['hero.page'];
 const palmLeft = assetRegistry['hero.palm.left'];
 const palmRight = assetRegistry['hero.palm.right'];
 const birdsA = assetRegistry['flying.birds.a'];
