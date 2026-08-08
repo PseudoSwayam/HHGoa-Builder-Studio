@@ -11,6 +11,8 @@ const palmRight = assetRegistry['hero.palm.right'];
 const birdsA = assetRegistry['flying.birds.a'];
 const cloudA = assetRegistry['tropical.cloud.a'];
 const cloudB = assetRegistry['tropical.cloud.b'];
+const sunrise = assetRegistry['landing.page.sunrise'];
+const heroScene = assetRegistry['hero.page'];
 
 /** Small-amplitude float loop — restrained, never busy. Skipped under prefers-reduced-motion. */
 function useFloat(distance = 10, duration = 5) {
