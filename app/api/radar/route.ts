@@ -1,16 +1,25 @@
 export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+export const fetchCache = 'force-no-store';
+
 import { NextResponse } from 'next/server';
+import { parseRadarLimit } from '@/lib/radar/feed';
 import { supabase } from '@/lib/supabase/server';
+
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, max-age=0, must-revalidate',
+};
 
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const limit = Math.min(parseInt(searchParams.get('limit') || '24', 10), 60);
+    const limit = parseRadarLimit(searchParams.get('limit'));
     const cursorId = searchParams.get('cursor');
 
     let query = supabase
       .from('builder_cards')
       .select('*', { count: 'exact' })
+      .not('image_url', 'is', null)
       .neq('image_url', '') // exclude reserved-but-never-finalized rows (see /api/cards/reserve)
       .order('created_at', { ascending: false })
       .limit(limit);
@@ -43,9 +52,15 @@ export async function GET(req: Request) {
 
     const nextCursor = items && items.length === limit ? items[items.length - 1].id : null;
 
-    return NextResponse.json({ items: formattedItems, nextCursor, totalCount: cursorId ? undefined : count });
+    return NextResponse.json(
+      { items: formattedItems, nextCursor, totalCount: cursorId ? undefined : count },
+      { headers: NO_STORE_HEADERS }
+    );
   } catch (error) {
     console.error('Radar feed error:', error);
-    return NextResponse.json({ error: error instanceof Error ? error.message : 'Unknown error' }, { status: 500 });
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : 'Unknown error' },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
   }
 }

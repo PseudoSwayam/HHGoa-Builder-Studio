@@ -30,7 +30,10 @@ export function GalleryGrid() {
       const params = new URLSearchParams({ limit: String(PAGE_SIZE) });
       if (cursor) params.set('cursor', cursor);
       const url = `/api/radar?${params.toString()}`;
-      const res = await fetch(url);
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error('Radar request failed');
+      }
       const data = (await res.json()) as RadarResponse;
       
       const incomingItems = data.items ?? [];
