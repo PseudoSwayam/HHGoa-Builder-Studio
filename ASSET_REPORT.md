@@ -1,11 +1,11 @@
 # Asset Library Report
-Generated at: 2026-08-08T04:47:09.646Z
+Generated at: 2026-08-08T08:57:45.176Z
 
 ## Summary
 - **Total Assets**: 189
 - **Total Storage Size**: 21.98 MB
 - **Validation Failures**: 0
-- **Validation Warnings**: 59
+- **Validation Warnings**: 60
 
 ## Category Distribution
 - backgrounds: 9
@@ -52,6 +52,7 @@ Generated at: 2026-08-08T04:47:09.646Z
 - flying.birds.c
 - medium.palm.right
 - small.palm.right
+- tropical.cloud.b
 - tropical.cloud.c
 - identity.builder.id.chip
 - identity.generated.by.builder.studio

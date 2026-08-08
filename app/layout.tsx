@@ -16,6 +16,9 @@ const victorMono = Victor_Mono({
 export const metadata: Metadata = {
   title: "HH Goa Builder Studio",
   description: "Less Noise. More Signal.",
+  icons: {
+    icon: "/assets/icons/icon-app-icon.svg",
+  },
 };
 
 export default function RootLayout({

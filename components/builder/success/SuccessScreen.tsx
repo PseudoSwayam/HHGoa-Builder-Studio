@@ -7,8 +7,11 @@ import { PillButton } from '@/components/ui/PillButton';
 import { ShareDialog } from '@/components/builder/dialogs/ShareDialog';
 import { DownloadDialog } from '@/components/builder/dialogs/DownloadDialog';
 import { useQrCode } from '@/lib/hooks/useQrCode';
+import { assetRegistry } from '@/lib/assets';
 import { Celebration } from './Celebration';
 import type { GenerateCardResult } from '@/lib/hooks/useGenerateCard';
+
+const successBg = assetRegistry['builder.card.success'];
 
 interface SuccessScreenProps {
   result: GenerateCardResult;
@@ -46,7 +49,10 @@ export function SuccessScreen({ result, onCreateAnother }: SuccessScreenProps) {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center gap-8 bg-brand-primary px-4 py-16 text-center">
+    <div 
+      className="relative flex min-h-screen flex-col items-center justify-center gap-8 bg-brand-primary px-4 py-16 text-center"
+      style={successBg ? { backgroundImage: `url('${successBg.path}')`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
+    >
       <Celebration />
 
       <motion.div

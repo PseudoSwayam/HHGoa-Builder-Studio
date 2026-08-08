@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 export interface PillButtonProps extends HTMLMotionProps<'button'> {
   variant?: 'solid' | 'outline';
-  size?: 'default' | 'sm';
+  size?: 'default' | 'sm' | 'lg';
 }
 
 export const PillButton = React.forwardRef<HTMLButtonElement, PillButtonProps>(
@@ -24,6 +24,7 @@ export const PillButton = React.forwardRef<HTMLButtonElement, PillButtonProps>(
             'border border-brand-pink bg-transparent text-brand-pink hover:bg-brand-pink hover:text-brand-white': variant === 'outline',
             'px-6 py-2.5 text-sm': size === 'default',
             'px-3.5 py-1.5 text-[11px]': size === 'sm',
+            'px-8 py-3.5 text-base md:px-10 md:py-4 md:text-lg': size === 'lg',
           },
           className
         )}
