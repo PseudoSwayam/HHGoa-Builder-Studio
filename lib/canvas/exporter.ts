@@ -29,13 +29,13 @@ async function exportOnce(config: FrameConfig, width: number, height: number, sc
   await drawFrame(ctx, config, width, height);
 
   if (canvas instanceof OffscreenCanvas) {
-    return canvas.convertToBlob({ type: 'image/png' });
+    return canvas.convertToBlob({ type: 'image/jpeg', quality: 0.92 });
   } else {
     return new Promise((resolve, reject) => {
       canvas.toBlob((blob) => {
         if (blob) resolve(blob);
         else reject(new Error('Canvas toBlob failed'));
-      }, 'image/png');
+      }, 'image/jpeg', 0.92);
     });
   }
 }
