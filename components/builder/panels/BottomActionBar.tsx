@@ -1,39 +1,38 @@
 'use client';
 
 import React from 'react';
-import { PillButton } from '@/components/ui/PillButton';
+import { BuildActionButton } from '@/components/builder/BuildActionButton';
 
 interface BottomActionBarProps {
-  onBack?: () => void;
-  backLabel?: string;
   onNext: () => void;
   nextLabel: string;
   nextDisabled?: boolean;
   nextPending?: boolean;
+  statusLabel: string;
 }
 
 export function BottomActionBar({
-  onBack,
-  backLabel = 'Back',
   onNext,
   nextLabel,
   nextDisabled,
   nextPending,
+  statusLabel,
 }: BottomActionBarProps) {
   return (
-    <div className="mx-auto flex w-full max-w-xl items-center gap-3 px-5 py-4 md:px-10 lg:max-w-none lg:px-6">
-      {onBack && (
-        <PillButton variant="outline" onClick={onBack} className="border-brand-white/30 text-brand-white hover:bg-brand-white hover:text-brand-primary">
-          {backLabel}
-        </PillButton>
-      )}
-      <PillButton
+    <div className="mx-auto flex w-full max-w-[1540px] flex-col gap-3 px-4 py-4 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8 lg:px-10">
+      <div className="border-l-2 border-brand-accent pl-3">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-brand-accent">
+          Builder Studio
+        </p>
+        <p className="mt-1 font-mono text-xs text-brand-offwhite/75">{statusLabel}</p>
+      </div>
+      <BuildActionButton
         onClick={onNext}
         disabled={nextDisabled || nextPending}
-        className="flex-1 bg-brand-accent text-brand-black disabled:cursor-not-allowed disabled:opacity-40"
+        className="w-full md:w-auto md:min-w-[360px]"
       >
-        {nextPending ? 'Working…' : nextLabel}
-      </PillButton>
+        {nextPending ? 'Working...' : nextLabel}
+      </BuildActionButton>
     </div>
   );
 }

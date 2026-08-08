@@ -1,63 +1,62 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { useBuilderUserState } from '@/lib/hooks/useFrameConfig';
 import { useLivePreview } from '@/lib/hooks/useLivePreview';
 
 /**
- * The always-on hero. Never step-gated, never shows a spinner: the previous
- * render stays visible as the base layer while the next one crossfades in
- * on top, so an edit never produces a blank frame.
+ * Always-on Builder Pass preview. It uses the same SVG renderer as final
+ * generation, with intentional placeholder text until the user enters data.
  */
 export function LivePreviewCanvas() {
   const userState = useBuilderUserState();
-  const url = useLivePreview(userState);
-  const [displayUrl, setDisplayUrl] = useState<string | null>(null);
-  const [incomingUrl, setIncomingUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (url && url !== displayUrl) setIncomingUrl(url);
-  }, [url, displayUrl]);
-
+  const previewState = useMemo(
+    () => ({
+      ...userState,
+      name: userState.name || 'YOUR NAME',
+      role: userState.role || 'BUILDER TAG',
+      github: userState.github || 'GITHUB',
+    }),
+    [userState]
+  );
+  const url = useLivePreview(previewState);
   const hasPhoto = !!userState.photoUrl;
 
   return (
-    <div className="flex h-full min-h-[60vh] items-center justify-center p-6 md:min-h-[70vh] lg:min-h-0 lg:p-10">
-      <div className="relative aspect-square w-full max-w-[420px]">
-        {!hasPhoto ? (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-brand-white/20 text-center text-brand-white/50">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-              <rect x="3" y="7" width="18" height="13" rx="2" />
-              <circle cx="12" cy="13.5" r="3.5" />
-              <path d="M8 7l1.5-2h5L16 7" />
-            </svg>
-            <p className="font-mono text-xs uppercase tracking-tracked">Your card preview appears here</p>
-          </div>
-        ) : (
-          <>
-            {displayUrl && (
-              <img src={displayUrl} alt="Builder Card preview" className="absolute inset-0 h-full w-full rounded-2xl shadow-paper-xl" />
-            )}
-            {incomingUrl && (
-              <motion.img
-                key={incomingUrl}
-                src={incomingUrl}
-                alt=""
-                aria-hidden={!!displayUrl}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                onAnimationComplete={() => {
-                  setDisplayUrl(incomingUrl);
-                  setIncomingUrl(null);
-                }}
-                className="absolute inset-0 h-full w-full rounded-2xl shadow-paper-xl"
-              />
-            )}
-          </>
-        )}
+    <div className="relative flex min-h-[520px] items-center justify-center overflow-hidden p-5 sm:min-h-[620px] sm:p-8 lg:min-h-[660px] xl:min-h-[700px]">
+      <div className="pointer-events-none absolute left-5 top-5 z-10 border-y-2 border-brand-accent py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-brand-accent">
+        Your Builder Pass
       </div>
+      <div className="pointer-events-none absolute left-5 top-16 z-30 hidden max-w-[72px] text-left font-mono text-[9px] uppercase leading-relaxed tracking-[0.1em] text-brand-primary/76 sm:block">
+        Live preview updates as you build.
+      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 16, rotate: -2.8 }}
+        animate={{ opacity: 1, y: 0, rotate: -2.4 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="relative z-20 mt-2 aspect-[2/3] w-[min(72vw,390px)] max-w-[390px] origin-center sm:mt-4 sm:w-[min(54vw,430px)] lg:mt-2 lg:w-[min(27vw,430px)] xl:mt-0"
+      >
+        <div className="absolute inset-0 translate-x-4 translate-y-5 bg-brand-black/28" />
+        <div className="absolute -left-4 top-8 h-[72%] w-2 bg-brand-pink shadow-paper-sm" aria-hidden="true" />
+        {url ? (
+          <img
+            key={url}
+            src={url}
+            alt={hasPhoto ? 'Builder Pass live preview' : 'Empty Builder Pass preview'}
+            className="absolute inset-0 h-full w-full border-2 border-brand-primary shadow-paper-xl animate-in fade-in duration-200"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center border-2 border-brand-accent bg-brand-offwhite font-mono text-xs font-bold uppercase tracking-tracked text-brand-primary shadow-paper-xl">
+            Preparing preview
+          </div>
+        )}
+        {!hasPhoto && (
+          <div className="absolute -bottom-4 left-8 z-30 bg-brand-accent px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-brand-primary shadow-paper-sm">
+            Add photo to begin
+          </div>
+        )}
+      </motion.div>
     </div>
   );
 }

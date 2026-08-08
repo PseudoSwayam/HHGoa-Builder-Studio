@@ -1,4 +1,3 @@
-// Defines coordinates and sizing for safe areas (e.g. where the photo goes)
 export interface SafeArea {
   x: number;
   y: number;
@@ -7,13 +6,15 @@ export interface SafeArea {
   borderRadius?: number;
 }
 
+export const SVG_CARD_WIDTH = 1080;
+export const SVG_CARD_HEIGHT = 1620;
+
 export const ID_CARD_SAFE_AREA: SafeArea = {
-  // Assuming a standard 1080x1080 frame
-  x: 140, // Example coordinates, these should map to the visual design
-  y: 200,
-  width: 800,
-  height: 600,
-  borderRadius: 40, 
+  x: 372,
+  y: 502,
+  width: 336,
+  height: 336,
+  borderRadius: 168,
 };
 
 export function clipSafeArea(ctx: CanvasRenderingContext2D, safeArea: SafeArea) {
@@ -22,7 +23,6 @@ export function clipSafeArea(ctx: CanvasRenderingContext2D, safeArea: SafeArea) 
     if (typeof ctx.roundRect === 'function') {
       ctx.roundRect(safeArea.x, safeArea.y, safeArea.width, safeArea.height, safeArea.borderRadius);
     } else {
-      // ctx.roundRect isn't available on older Safari — draw the same path by hand.
       roundedRectPath(ctx, safeArea.x, safeArea.y, safeArea.width, safeArea.height, safeArea.borderRadius);
     }
   } else {

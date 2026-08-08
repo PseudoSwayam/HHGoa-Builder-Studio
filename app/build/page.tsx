@@ -15,16 +15,16 @@ import { LivePreviewCanvas } from '@/components/builder/preview/LivePreviewCanva
 import { GenerationProgress } from '@/components/builder/generation/GenerationProgress';
 import { SuccessScreen } from '@/components/builder/success/SuccessScreen';
 import { ErrorBoundary } from '@/components/builder/ErrorBoundary';
-import { PillButton } from '@/components/ui/PillButton';
+import { BuildActionButton } from '@/components/builder/BuildActionButton';
 import type { GenerateCardResult } from '@/lib/hooks/useGenerateCard';
 
 function StepErrorFallback({ onRetry }: { onRetry: () => void }) {
   return (
-    <div className="space-y-3 rounded-xl bg-brand-pink/5 p-6 text-center">
-      <p className="text-sm text-brand-black/70">Something went wrong loading this step.</p>
-      <PillButton variant="outline" onClick={onRetry}>
+    <div className="border-2 border-brand-pink bg-brand-offwhite p-6 text-center shadow-paper-md">
+      <p className="font-mono text-sm text-brand-black/70">Something went wrong loading this part of the studio.</p>
+      <BuildActionButton tone="outline" size="sm" onClick={onRetry} className="mt-4 text-brand-primary">
         Try again
-      </PillButton>
+      </BuildActionButton>
     </div>
   );
 }
@@ -46,7 +46,7 @@ function useOnlineStatus() {
 }
 
 export default function BuildPage() {
-  const { data, currentStep, updateData, setStep, nextStep, prevStep, reset } = useBuilderStore();
+  const { data, currentStep, updateData, setStep, reset } = useBuilderStore();
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationResult, setGenerationResult] = useState<GenerateCardResult | null>(null);
   const isOffline = useOnlineStatus();
@@ -71,61 +71,75 @@ export default function BuildPage() {
     );
   }
 
-  const canProceedFromPhoto = !!data.photoUrl;
-  const canGenerate = isDetailsValid(data) && !isOffline;
+  const hasPhoto = !!data.photoUrl;
+  const detailsValid = isDetailsValid(data);
+  const canGenerate = hasPhoto && detailsValid && !isOffline;
+  const activeStep = hasPhoto ? 'details' : 'photo';
 
   return (
     <>
       <WorkspaceShell
-        currentStep={currentStep}
+        currentStep={currentStep === 'success' ? 'success' : activeStep}
         center={<LivePreviewCanvas />}
         left={
           <LeftPanel>
             <ErrorBoundary fallback={(retry) => <StepErrorFallback onRetry={retry} />}>
-              {currentStep === 'photo' && (
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <h2 className="font-heading text-3xl font-bold uppercase text-brand-primary">Add your photo</h2>
-                    <p className="text-sm opacity-70">Upload, then drag to position it in the frame.</p>
-                  </div>
-                  <UploadZone
-                    photoUrl={data.photoUrl ?? null}
-                    onUpload={(url) =>
-                      updateData({ photoUrl: url, cropX: undefined, cropY: undefined, cropScale: undefined })
-                    }
-                    onRemove={() =>
-                      updateData({ photoUrl: null, cropX: undefined, cropY: undefined, cropScale: undefined })
-                    }
-                  />
-                  {data.photoUrl && (
-                    <CropStage
-                      photoUrl={data.photoUrl}
-                      initialCropX={data.cropX}
-                      initialCropY={data.cropY}
-                      initialCropScale={data.cropScale}
-                      onCommit={(t) => updateData({ cropX: t.offsetX, cropY: t.offsetY, cropScale: t.scale })}
-                    />
-                  )}
+              <div className="space-y-10">
+                <div className="border-y-2 border-brand-primary py-4">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
+                    01 / Your photo
+                  </p>
+                  <h2 className="mt-2 font-heading text-[clamp(3rem,8vw,5.8rem)] font-bold uppercase leading-[0.75] text-brand-primary">
+                    Add your photo
+                  </h2>
+                  <p className="mt-4 max-w-md font-mono text-sm leading-relaxed text-brand-black/65">
+                    Upload, crop, and position the image that anchors your Builder Pass.
+                  </p>
                 </div>
-              )}
-              {currentStep === 'details' && <BuilderDetailsForm />}
+
+                <UploadZone
+                  photoUrl={data.photoUrl ?? null}
+                  onUpload={(url) =>
+                    updateData({ photoUrl: url, cropX: undefined, cropY: undefined, cropScale: undefined })
+                  }
+                  onRemove={() =>
+                    updateData({ photoUrl: null, cropX: undefined, cropY: undefined, cropScale: undefined })
+                  }
+                />
+
+                {data.photoUrl && (
+                  <CropStage
+                    photoUrl={data.photoUrl}
+                    initialCropX={data.cropX}
+                    initialCropY={data.cropY}
+                    initialCropScale={data.cropScale}
+                    onCommit={(t) => updateData({ cropX: t.offsetX, cropY: t.offsetY, cropScale: t.scale })}
+                  />
+                )}
+
+                <BuilderDetailsForm />
+              </div>
             </ErrorBoundary>
           </LeftPanel>
         }
         right={
           <RightPanel>
-            <TipsPanel step={currentStep} isOffline={isOffline} />
+            <TipsPanel step={activeStep} isOffline={isOffline} hasPhoto={hasPhoto} detailsValid={detailsValid} />
           </RightPanel>
         }
         bottom={
           <BottomActionBar
-            onBack={currentStep === 'details' ? prevStep : undefined}
-            onNext={currentStep === 'photo' ? nextStep : () => setIsGenerating(true)}
-            nextLabel={
-              currentStep === 'photo' ? 'Continue to Details' : isOffline ? "You're offline" : 'Generate Builder Card'
-            }
-            nextDisabled={currentStep === 'photo' ? !canProceedFromPhoto : !canGenerate}
+            onNext={() => setIsGenerating(true)}
+            nextLabel={isOffline ? "You're offline" : 'Generate your Builder Pass'}
+            nextDisabled={!canGenerate}
             nextPending={isGenerating}
+            statusLabel={
+              isOffline
+                ? 'Reconnect before generating.'
+                : canGenerate
+                  ? 'Ready to mint your Builder Pass.'
+                  : 'Add a photo, name, and Builder Tag to continue.'
+            }
           />
         }
       />
@@ -141,7 +155,7 @@ export default function BuildPage() {
           <GenerationProgress
             onComplete={(result) => {
               setGenerationResult(result);
-              updateData({ slug: result.slug });
+              reset();
               setIsGenerating(false);
               setStep('success');
             }}

@@ -1190,6 +1190,40 @@ export const assetRegistry: AssetRegistry = {
     "preloadCandidate": false,
     "retinaRecommended": false
   },
+  "builderpass": {
+    "id": "builderpass",
+    "name": "builderpass",
+    "category": "builder",
+    "path": "/assets/builder/builderpass.svg",
+    "relativePath": "assets/builder/builderpass.svg",
+    "width": 1080,
+    "height": 1620,
+    "fileType": "svg",
+    "dominantExtension": "svg",
+    "fileSizeBytes": 138827,
+    "hash": "0525034008f37931f93f63879c4215b9e89ff8bf50f8f55005416f6b7b7a2d3b",
+    "aspectRatio": 0.6666666666666666,
+    "orientation": "portrait",
+    "isBuilderAsset": true,
+    "isLandingAsset": false,
+    "isSocialAsset": false,
+    "isCommunityAsset": false,
+    "isMarketingAsset": false,
+    "intendedPages": [
+      "builder"
+    ],
+    "tags": [
+      "builderpass",
+      "builder"
+    ],
+    "recommendedRenderSize": "540x810",
+    "preloadPriority": "low",
+    "cacheStrategy": "immutable",
+    "supportsLazyLoading": false,
+    "responsiveCandidate": false,
+    "preloadCandidate": false,
+    "retinaRecommended": false
+  },
   "generated.by.builder.studio": {
     "id": "generated.by.builder.studio",
     "name": "generated-by-builder-studio",

@@ -1,43 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { assetRegistry } from '@/lib/assets';
-import { preloadCardAssets, renderIDCard } from '@/lib/canvas';
 import { LandingCTA } from '@/components/landing/LandingCTA';
 
 const divider = assetRegistry['frame.divider'];
 const palmBorder = assetRegistry['palm.border'];
-const seal = assetRegistry['builder.studio.seal'];
 const passScene = assetRegistry['builder.card.success'];
+const builderPass = assetRegistry['builderpass'];
 
 export function TheBuilderPass() {
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
   const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    let mounted = true;
-
-    async function generatePreview() {
-      try {
-        await preloadCardAssets();
-        const url = await renderIDCard({
-          name: 'YOUR NAME',
-          role: 'BUILDER TAG',
-          github: 'GITHUB',
-          photoUrl: null,
-        });
-        if (mounted) setDataUrl(url);
-      } catch (error) {
-        console.error('Failed to render Builder Pass preview:', error);
-      }
-    }
-
-    generatePreview();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   return (
     <section className="relative isolate overflow-hidden bg-brand-primary text-brand-offwhite">
@@ -117,17 +90,17 @@ export function TheBuilderPass() {
             whileInView={reducedMotion ? undefined : { y: 0, rotate: -3.2 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.62, ease: 'easeOut', delay: 0.18 }}
-            className="relative z-20 mx-auto mt-7 w-[94%] max-w-[500px] origin-center sm:mt-10 sm:max-w-[610px] md:max-w-[660px] lg:absolute lg:right-[3%] lg:top-[10%] lg:mt-0 lg:w-[69%] lg:max-w-[660px] xl:right-[4%] xl:max-w-[700px]"
+            className="relative z-20 mx-auto mt-7 w-[72%] max-w-[360px] origin-center sm:mt-10 sm:max-w-[420px] md:max-w-[460px] lg:absolute lg:right-[8%] lg:top-[3%] lg:mt-0 lg:w-[46%] lg:max-w-[420px] xl:right-[10%] xl:max-w-[470px]"
           >
             <div className="absolute inset-0 translate-x-4 translate-y-5 bg-brand-black/28" />
-            {dataUrl ? (
+            {builderPass ? (
               <img
-                src={dataUrl}
+                src={builderPass.path}
                 alt="Preview of the Builder Pass"
-                className="relative z-10 aspect-square w-full shadow-paper-xl"
+                className="relative z-10 aspect-[2/3] w-full shadow-paper-xl"
               />
             ) : (
-              <div className="relative z-10 flex aspect-square w-full items-center justify-center border-2 border-dashed border-brand-offwhite/35 font-mono text-xs font-bold uppercase tracking-tracked text-brand-offwhite/55">
+              <div className="relative z-10 flex aspect-[2/3] w-full items-center justify-center border-2 border-dashed border-brand-offwhite/35 font-mono text-xs font-bold uppercase tracking-tracked text-brand-offwhite/55">
                 Rendering Builder Pass
               </div>
             )}
@@ -136,14 +109,6 @@ export function TheBuilderPass() {
             </div>
           </motion.div>
 
-          {seal && (
-            <img
-              src={seal.path}
-              alt=""
-              aria-hidden="true"
-              className="absolute bottom-10 right-4 z-30 h-24 w-24 rotate-6 shadow-paper-md sm:bottom-16 sm:right-9 sm:h-32 sm:w-32 md:h-36 md:w-36 lg:bottom-[20%] lg:right-[2%] xl:right-[4%]"
-            />
-          )}
         </motion.div>
       </div>
     </section>

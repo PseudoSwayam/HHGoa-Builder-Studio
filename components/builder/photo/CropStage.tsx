@@ -15,18 +15,35 @@ interface CropStageProps {
 }
 
 export function CropStage({ photoUrl, initialCropX, initialCropY, initialCropScale, onCommit }: CropStageProps) {
-  const { containerRef, imgRef, sliderRef, isDragging, handleImageLoad, reset, zoomIn, zoomOut, onSliderChange, containerHandlers } =
-    useCropGesture({
-      imageUrl: photoUrl,
-      safeArea: ID_CARD_SAFE_AREA,
-      initialCropX,
-      initialCropY,
-      initialCropScale,
-      onCommit,
-    });
+  const {
+    containerRef,
+    imgRef,
+    sliderRef,
+    isDragging,
+    handleImageLoad,
+    reset,
+    zoomIn,
+    zoomOut,
+    onSliderChange,
+    containerHandlers,
+  } = useCropGesture({
+    imageUrl: photoUrl,
+    safeArea: ID_CARD_SAFE_AREA,
+    initialCropX,
+    initialCropY,
+    initialCropScale,
+    onCommit,
+  });
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4 border-t-2 border-brand-primary pt-5">
+      <div>
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">Photo crop</p>
+        <p className="mt-2 font-mono text-sm leading-relaxed text-brand-black/60">
+          Drag the image until the Builder Pass frame feels right.
+        </p>
+      </div>
+
       <div
         ref={containerRef}
         role="application"
@@ -35,7 +52,7 @@ export function CropStage({ photoUrl, initialCropX, initialCropY, initialCropSca
         {...containerHandlers}
         style={{ touchAction: 'none', aspectRatio: `${ID_CARD_SAFE_AREA.width} / ${ID_CARD_SAFE_AREA.height}` }}
         className={cn(
-          'relative w-full select-none overflow-hidden rounded-2xl bg-black/80 outline-none focus-visible:ring-2 focus-visible:ring-brand-accent',
+          'relative w-full select-none overflow-hidden border-2 border-brand-primary bg-black/85 outline-none shadow-paper-md focus-visible:ring-2 focus-visible:ring-brand-pink',
           isDragging ? 'cursor-grabbing' : 'cursor-grab'
         )}
       >
@@ -54,9 +71,9 @@ export function CropStage({ photoUrl, initialCropX, initialCropY, initialCropSca
           type="button"
           onClick={zoomOut}
           aria-label="Zoom out"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-primary/20 text-brand-primary transition-colors hover:bg-brand-primary/10"
+          className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-brand-primary font-mono text-lg font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-offwhite focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
         >
-          −
+          -
         </button>
         <input
           ref={sliderRef}
@@ -67,26 +84,26 @@ export function CropStage({ photoUrl, initialCropX, initialCropY, initialCropSca
           defaultValue={0}
           aria-label="Zoom"
           onChange={(e) => onSliderChange(Number(e.target.value))}
-          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-full bg-brand-primary/15 accent-brand-primary"
+          className="h-1.5 flex-1 cursor-pointer appearance-none rounded-none bg-brand-primary/20 accent-brand-pink"
         />
         <button
           type="button"
           onClick={zoomIn}
           aria-label="Zoom in"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-brand-primary/20 text-brand-primary transition-colors hover:bg-brand-primary/10"
+          className="flex h-9 w-9 shrink-0 items-center justify-center border-2 border-brand-primary font-mono text-lg font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-offwhite focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
         >
           +
         </button>
         <button
           type="button"
           onClick={reset}
-          className="shrink-0 font-mono text-xs uppercase tracking-tracked text-brand-primary/60 underline-offset-4 transition-colors hover:text-brand-primary hover:underline"
+          className="shrink-0 border-b border-brand-primary pb-1 font-mono text-xs font-bold uppercase tracking-tracked text-brand-primary/65 transition-colors hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
         >
           Reset
         </button>
       </div>
-      <p className="font-mono text-xs text-brand-black/40">
-        Drag to reposition · scroll to zoom · double-click to reset
+      <p className="font-mono text-xs text-brand-black/45">
+        Drag to reposition / scroll to zoom / double-click to reset
       </p>
     </div>
   );

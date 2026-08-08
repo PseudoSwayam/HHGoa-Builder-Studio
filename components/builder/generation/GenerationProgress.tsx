@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { renderIDCard } from '@/lib/canvas';
 import { useBuilderStore } from '@/lib/store/builderStore';
 import { useBuilderUserState } from '@/lib/hooks/useFrameConfig';
@@ -12,21 +12,24 @@ import {
   type GenerateCardResult,
 } from '@/lib/hooks/useGenerateCard';
 import { generateQrDataUrl } from '@/lib/utils/qrCode';
-import { PillButton } from '@/components/ui/PillButton';
+import { BuildActionButton } from '@/components/builder/BuildActionButton';
+import { assetRegistry } from '@/lib/assets';
 
-const FINAL_EXPORT_SCALE = 2; // minimum 2x resolution for the real, downloadable/shareable card
+const FINAL_EXPORT_SCALE = 2;
 
 type Stage = 'preparing' | 'rendering' | 'uploading' | 'creating-page' | 'done';
 
 const STAGE_LABELS: Record<Stage, string> = {
   preparing: 'Preparing assets',
   rendering: 'Rendering artwork',
-  uploading: 'Uploading',
+  uploading: 'Uploading pass',
   'creating-page': 'Creating share page',
   done: 'Done',
 };
 
 const STAGE_ORDER: Stage[] = ['preparing', 'rendering', 'uploading', 'creating-page', 'done'];
+const successBg = assetRegistry['builder.card.success'];
+const seal = assetRegistry['builder.studio.seal'];
 
 async function withFloor<T>(floorMs: number, work: () => Promise<T>): Promise<T> {
   const start = performance.now();
@@ -48,25 +51,14 @@ export function GenerationProgress({ onComplete, onCancel }: GenerationProgressP
   const [stage, setStage] = useState<Stage>('preparing');
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
-  // A shared boolean here would race: React 18 Strict Mode's dev-only
-  // mount->cleanup->mount double-invoke means two overlapping `run()` calls
-  // can exist briefly, and the second one resetting a shared flag to `false`
-  // would silently un-cancel the first — which is exactly how this produced
-  // two real POST /api/cards requests (and two Supabase rows) during testing.
-  // A per-invocation token makes each call check "am I still the latest
-  // attempt" instead of a flag any invocation can clobber.
   const attemptIdRef = useRef(0);
+  const reducedMotion = useReducedMotion();
 
   const run = async () => {
     const myAttempt = ++attemptIdRef.current;
     const isStale = () => attemptIdRef.current !== myAttempt;
-
-    // Tracks a slug reservation this attempt made but hasn't finalized yet.
-    // If this exact attempt gets superseded (Strict Mode's dev-only double
-    // effect invoke, a fast retry, or Cancel) or fails before finalizing,
-    // `bailOut` releases it — otherwise it'd sit in Supabase forever with an
-    // empty image_url, and even show up broken in the public Radar feed.
     let pendingReservation: { slug: string; cardId: string } | null = null;
+
     const bailOut = async () => {
       if (pendingReservation) {
         const toRelease = pendingReservation;
@@ -77,10 +69,9 @@ export function GenerationProgress({ onComplete, onCancel }: GenerationProgressP
 
     setError(null);
     setStage('preparing');
+
     try {
       const { reserved, qrDataUrl } = await withFloor(350, async () => {
-        // Reserve the slug now — a real QR pointing at the actual share URL
-        // can only be baked into the card once this exists.
         const slugResult = await reserveCardSlug(data.name ?? userState.name);
         pendingReservation = slugResult;
         const shareUrl = `${window.location.origin}/id/${slugResult.slug}`;
@@ -105,7 +96,7 @@ export function GenerationProgress({ onComplete, onCancel }: GenerationProgressP
         slug: reserved.slug,
         cardId: reserved.cardId,
       });
-      pendingReservation = null; // finalized — nothing left to release
+      pendingReservation = null;
       if (isStale()) return;
 
       await withFloor(450, async () => setStage('creating-page'));
@@ -125,9 +116,6 @@ export function GenerationProgress({ onComplete, onCancel }: GenerationProgressP
   useEffect(() => {
     run();
     return () => {
-      // Intentionally reads the *live* ref at cleanup time, not a snapshot —
-      // the whole point is invalidating whichever attempt is current then.
-      // eslint-disable-next-line react-hooks/exhaustive-deps
       attemptIdRef.current++;
       generateMutation.cancel();
     };
@@ -143,65 +131,86 @@ export function GenerationProgress({ onComplete, onCancel }: GenerationProgressP
   const currentIndex = STAGE_ORDER.indexOf(stage);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-primary/95 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-sm rounded-2xl bg-brand-offwhite p-8 shadow-paper-xl">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-primary p-4"
+      style={
+        successBg
+          ? {
+              backgroundImage: `linear-gradient(rgba(11, 104, 57, 0.48), rgba(11, 104, 57, 0.82)), url('${successBg.path}')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }
+          : undefined
+      }
+    >
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, y: 18, rotate: -1.5 }}
+        animate={reducedMotion ? undefined : { opacity: 1, y: 0, rotate: 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        className="relative w-full max-w-xl border-2 border-brand-accent bg-brand-offwhite p-6 text-brand-black shadow-paper-xl sm:p-8"
+      >
+        {seal && (
+          <img
+            src={seal.path}
+            alt=""
+            aria-hidden="true"
+            className="absolute -right-4 -top-5 h-20 w-20 rotate-6 shadow-paper-sm"
+          />
+        )}
+
         {error ? (
-          <div className="space-y-5 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-pink/10 text-brand-pink">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" y1="8" x2="12" y2="12" />
-                <line x1="12" y1="16" x2="12.01" y2="16" />
-              </svg>
+          <div className="space-y-6">
+            <div className="border-b-2 border-brand-primary pb-5">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
+                Builder Studio
+              </p>
+              <h3 className="mt-2 font-heading text-6xl font-bold uppercase leading-[0.76] text-brand-primary">
+                Generation
+                <br />
+                Failed
+              </h3>
+              <p className="mt-4 font-mono text-sm leading-relaxed text-brand-black/65">{error}</p>
             </div>
-            <div>
-              <h3 className="font-heading text-xl font-bold uppercase text-brand-primary">Generation failed</h3>
-              <p className="mt-1 text-sm text-brand-black/60">{error}</p>
-            </div>
-            <div className="flex gap-3">
-              <PillButton variant="outline" onClick={handleCancel} className="flex-1">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <BuildActionButton tone="outline" onClick={handleCancel} className="flex-1 text-brand-primary">
                 Cancel
-              </PillButton>
-              <PillButton onClick={() => setRetryCount((c) => c + 1)} className="flex-1 bg-brand-accent">
-                Try again
-              </PillButton>
+              </BuildActionButton>
+              <BuildActionButton onClick={() => setRetryCount((c) => c + 1)} className="flex-1">
+                Try Again
+              </BuildActionButton>
             </div>
           </div>
         ) : (
-          <div className="space-y-6">
-            <div className="text-center">
-              <h3 className="font-heading text-xl font-bold uppercase text-brand-primary">Minting your card</h3>
-              <p className="mt-1 text-sm text-brand-black/50">This takes just a few seconds.</p>
+          <div className="space-y-7">
+            <div className="border-b-2 border-brand-primary pb-5">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
+                Building your pass
+              </p>
+              <h3 className="mt-2 font-heading text-6xl font-bold uppercase leading-[0.76] text-brand-primary">
+                Please
+                <br />
+                Wait
+              </h3>
             </div>
-            <ul className="space-y-3" aria-live="polite">
+            <ul className="divide-y divide-brand-primary/20 border-y border-brand-primary/20" aria-live="polite">
               {STAGE_ORDER.filter((s) => s !== 'done').map((s, i) => {
                 const isComplete = i < currentIndex;
                 const isActive = i === currentIndex;
                 return (
-                  <li key={s} className="flex items-center gap-3 font-mono text-sm">
-                    <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                        isComplete
-                          ? 'border-brand-primary bg-brand-primary text-brand-white'
-                          : isActive
-                            ? 'border-brand-accent text-brand-accent'
-                            : 'border-brand-primary/15 text-transparent'
-                      }`}
-                    >
-                      {isComplete ? (
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                      ) : isActive ? (
-                        <motion.span
-                          className="h-2 w-2 rounded-full bg-brand-accent"
-                          animate={{ opacity: [1, 0.3, 1] }}
-                          transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
-                        />
-                      ) : null}
+                  <li key={s} className="flex items-center justify-between gap-4 py-3 font-mono text-sm">
+                    <span className={isComplete || isActive ? 'text-brand-black' : 'text-brand-black/35'}>
+                      0{i + 1} {STAGE_LABELS[s]}
                     </span>
-                    <span className={isComplete || isActive ? 'text-brand-black' : 'text-brand-black/30'}>
-                      {STAGE_LABELS[s]}
+                    <span
+                      className={
+                        isComplete
+                          ? 'border border-brand-primary bg-brand-primary px-2 py-1 text-[10px] font-bold uppercase text-brand-offwhite'
+                          : isActive
+                            ? 'border border-brand-pink px-2 py-1 text-[10px] font-bold uppercase text-brand-pink'
+                            : 'border border-brand-primary/20 px-2 py-1 text-[10px] font-bold uppercase text-brand-black/30'
+                      }
+                    >
+                      {isComplete ? 'Done' : isActive ? 'Now' : 'Next'}
                     </span>
                   </li>
                 );
@@ -210,15 +219,15 @@ export function GenerationProgress({ onComplete, onCancel }: GenerationProgressP
             <AnimatePresence>
               {stage !== 'done' && (
                 <motion.div exit={{ opacity: 0 }}>
-                  <PillButton variant="outline" onClick={handleCancel} className="w-full">
+                  <BuildActionButton tone="outline" onClick={handleCancel} className="w-full text-brand-primary">
                     Cancel
-                  </PillButton>
+                  </BuildActionButton>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         )}
-      </div>
+      </motion.div>
     </div>
   );
 }

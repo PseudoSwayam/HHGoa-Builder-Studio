@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import { z } from 'zod';
 
 export const FIELD_LIMITS = {
@@ -44,42 +43,19 @@ const initialState = {
   currentStep: 'photo' as BuilderStep,
 };
 
-export const useBuilderStore = create<BuilderStore>()(
-  persist(
-    (set) => ({
-      ...initialState,
-      updateData: (partial) => set((state) => ({ data: { ...state.data, ...partial } })),
-      setStep: (step) => set({ currentStep: step }),
-      nextStep: () =>
-        set((state) => {
-          const idx = BUILDER_STEPS.indexOf(state.currentStep);
-          return { currentStep: BUILDER_STEPS[Math.min(BUILDER_STEPS.length - 1, idx + 1)] };
-        }),
-      prevStep: () =>
-        set((state) => {
-          const idx = BUILDER_STEPS.indexOf(state.currentStep);
-          return { currentStep: BUILDER_STEPS[Math.max(0, idx - 1)] };
-        }),
-      reset: () => set(initialState),
+export const useBuilderStore = create<BuilderStore>()((set) => ({
+  ...initialState,
+  updateData: (partial) => set((state) => ({ data: { ...state.data, ...partial } })),
+  setStep: (step) => set({ currentStep: step }),
+  nextStep: () =>
+    set((state) => {
+      const idx = BUILDER_STEPS.indexOf(state.currentStep);
+      return { currentStep: BUILDER_STEPS[Math.min(BUILDER_STEPS.length - 1, idx + 1)] };
     }),
-    {
-      name: 'hh-goa-builder-storage',
-      partialize: (state) => ({ data: state.data }), // Persist only user data, not the step
-      // A `blob:` object URL never survives a real page reload — the document
-      // that created it is gone. Without this, a refreshed tab restores a
-      // photoUrl that looks set but points at nothing, and every consumer
-      // (UploadZone's thumbnail, CropStage, the live preview) would either
-      // show a broken image or silently fail to render. Clearing it here,
-      // once, on rehydration is simpler than teaching every consumer to
-      // detect a dead blob.
-      onRehydrateStorage: () => (state) => {
-        if (state?.data.photoUrl?.startsWith('blob:')) {
-          state.data.photoUrl = null;
-          state.data.cropX = undefined;
-          state.data.cropY = undefined;
-          state.data.cropScale = undefined;
-        }
-      },
-    }
-  )
-);
+  prevStep: () =>
+    set((state) => {
+      const idx = BUILDER_STEPS.indexOf(state.currentStep);
+      return { currentStep: BUILDER_STEPS[Math.max(0, idx - 1)] };
+    }),
+  reset: () => set(initialState),
+}));

@@ -10,7 +10,7 @@ function cacheKey(u: UserState): string {
 }
 
 /**
- * rAF-coalesced render loop around renderIDCard(). Rapid store updates (typing,
+ * Timer-coalesced render loop around renderIDCard(). Rapid store updates (typing,
  * dragging the crop stage) collapse into at most one render per animation
  * frame; an edit that lands mid-render triggers exactly one more render after
  * the current one finishes, never a growing queue. A small LRU cache of
@@ -21,7 +21,7 @@ export function useLivePreview(userState: UserState): string | null {
   const [url, setUrl] = useState<string | null>(null);
   const latestRef = useRef(userState);
   latestRef.current = userState;
-  const rafRef = useRef<number | null>(null);
+  const timerRef = useRef<number | null>(null);
   const runningRef = useRef(false);
   const dirtyRef = useRef(false);
   const genRef = useRef(0);
@@ -30,7 +30,7 @@ export function useLivePreview(userState: UserState): string | null {
   const scheduleRef = useRef<() => void>(() => {});
 
   const runRender = useCallback(async () => {
-    rafRef.current = null;
+    timerRef.current = null;
     if (runningRef.current) {
       dirtyRef.current = true;
       return;
@@ -40,12 +40,6 @@ export function useLivePreview(userState: UserState): string | null {
 
     const myGen = ++genRef.current;
     const snapshot = latestRef.current;
-
-    if (!snapshot.photoUrl) {
-      runningRef.current = false;
-      if (dirtyRef.current) scheduleRef.current();
-      return;
-    }
 
     const key = cacheKey(snapshot);
     const cached = cacheRef.current.get(key);
@@ -59,7 +53,7 @@ export function useLivePreview(userState: UserState): string | null {
     }
 
     try {
-      // renderIDCard() itself awaits document.fonts.ready — no need to duplicate it here.
+      // renderIDCard() itself awaits document.fonts.ready; no need to duplicate it here.
       const dataUrl = await renderIDCard(snapshot);
       if (myGen === genRef.current) {
         setUrl(dataUrl);
@@ -78,15 +72,18 @@ export function useLivePreview(userState: UserState): string | null {
   }, []);
 
   const schedule = useCallback(() => {
-    if (rafRef.current != null) return;
-    rafRef.current = requestAnimationFrame(runRender);
+    if (timerRef.current != null) return;
+    timerRef.current = window.setTimeout(runRender, 0);
   }, [runRender]);
   scheduleRef.current = schedule;
 
   useEffect(() => {
     schedule();
     return () => {
-      if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
+      if (timerRef.current != null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
     };
     // Deliberately keyed on a serialization of userState, not the object
     // reference, so unrelated re-renders with an equal-by-value state don't

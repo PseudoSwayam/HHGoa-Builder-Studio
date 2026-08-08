@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { PillButton } from '@/components/ui/PillButton';
+import { BuildActionButton } from '@/components/builder/BuildActionButton';
 
 interface DownloadDialogProps {
   assetUrl: string;
@@ -12,21 +12,36 @@ export function DownloadDialog({ assetUrl, onClose }: DownloadDialogProps) {
   const downloadImage = () => {
     const a = document.createElement('a');
     a.href = assetUrl;
-    a.download = 'hh-goa-identity.png';
+    a.download = 'hh-goa-builder-pass.png';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <div className="w-full max-w-sm rounded-xl bg-brand-offwhite p-6 shadow-paper-xl">
-        <h3 className="font-heading text-2xl font-bold uppercase text-brand-primary">Download ID</h3>
-        <p className="mt-2 text-sm text-brand-black/60">Save your ID card to your device.</p>
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-black/72 p-4">
+      <div className="w-full max-w-md border-2 border-brand-accent bg-brand-offwhite p-6 text-brand-black shadow-paper-xl">
+        <div className="border-b-2 border-brand-primary pb-4">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">Builder Studio</p>
+          <h3 className="mt-2 font-heading text-6xl font-bold uppercase leading-[0.76] text-brand-primary">
+            Download
+            <br />
+            Pass
+          </h3>
+          <p className="mt-4 font-mono text-sm leading-relaxed text-brand-black/62">
+            Save the finished Builder Pass image to your device.
+          </p>
+        </div>
+
         <div className="mt-6 flex flex-col gap-3">
-          <PillButton onClick={downloadImage}>Download Image</PillButton>
-          <PillButton variant="outline" onClick={onClose} className="border-brand-primary/20 text-brand-black/60 hover:bg-brand-primary/10 hover:text-brand-primary">Close</PillButton>
+          <BuildActionButton onClick={downloadImage}>Download Image</BuildActionButton>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mx-auto mt-1 border-b border-brand-primary pb-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-primary/65 transition-colors hover:text-brand-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
+          >
+            Close
+          </button>
         </div>
       </div>
     </div>

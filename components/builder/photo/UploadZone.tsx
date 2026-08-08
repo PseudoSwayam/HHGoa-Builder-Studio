@@ -4,7 +4,7 @@ import React, { useCallback, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { blobRegistry } from '@/lib/canvas';
 import { correctImageOrientation } from '@/lib/utils/imageOrientation';
-import { PillButton } from '@/components/ui/PillButton';
+import { BuildActionButton } from '@/components/builder/BuildActionButton';
 import { cn } from '@/lib/utils';
 
 const PHOTO_BLOB_ID = 'builder-photo';
@@ -18,13 +18,24 @@ interface UploadZoneProps {
 export function UploadZone({ photoUrl, onUpload, onRemove }: UploadZoneProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleFile = useCallback(
     async (file: File | undefined) => {
-      if (!file || !file.type.startsWith('image/')) return;
-      const corrected = await correctImageOrientation(file);
-      const url = blobRegistry.register(PHOTO_BLOB_ID, corrected);
-      onUpload(url);
+      setError(null);
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        setError('Use a JPG, PNG, or WEBP image.');
+        return;
+      }
+
+      try {
+        const corrected = await correctImageOrientation(file);
+        const url = blobRegistry.register(PHOTO_BLOB_ID, corrected);
+        onUpload(url);
+      } catch {
+        setError('The photo could not be prepared. Try another image.');
+      }
     },
     [onUpload]
   );
@@ -40,27 +51,44 @@ export function UploadZone({ photoUrl, onUpload, onRemove }: UploadZoneProps) {
 
   const handleRemove = useCallback(() => {
     blobRegistry.revoke(PHOTO_BLOB_ID);
+    setError(null);
     onRemove();
   }, [onRemove]);
 
   if (photoUrl) {
     return (
-      <div className="flex items-center gap-4 rounded-xl bg-brand-primary/5 p-4">
-        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-brand-primary">
-          <img src={photoUrl} alt="Uploaded photo" className="h-full w-full object-cover" />
-        </div>
-        <div className="flex flex-1 flex-wrap gap-2">
-          <PillButton size="sm" variant="outline" onClick={() => inputRef.current?.click()}>
-            Replace
-          </PillButton>
-          <PillButton size="sm" variant="outline" onClick={handleRemove} className="border-brand-black/20 text-brand-black/60 hover:border-brand-pink hover:bg-brand-pink hover:text-brand-white">
-            Delete
-          </PillButton>
+      <div className="border-2 border-brand-primary bg-brand-primary p-4 text-brand-offwhite shadow-paper-md">
+        <div className="grid grid-cols-[96px_1fr] gap-4 sm:grid-cols-[120px_1fr]">
+          <div className="aspect-square overflow-hidden border-2 border-brand-accent bg-brand-black">
+            <img src={photoUrl} alt="Uploaded photo" className="h-full w-full object-cover" />
+          </div>
+          <div className="flex min-w-0 flex-col justify-between gap-4">
+            <div>
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-accent">
+                Photo selected
+              </p>
+              <p className="mt-2 font-mono text-sm leading-relaxed text-brand-offwhite/72">
+                Your photo is now feeding the live Builder Pass preview.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <BuildActionButton size="sm" tone="light" onClick={() => inputRef.current?.click()}>
+                Change Photo
+              </BuildActionButton>
+              <button
+                type="button"
+                onClick={handleRemove}
+                className="border-b-2 border-brand-pink pb-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-offwhite/75 transition-colors hover:text-brand-pink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
         </div>
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp,image/*"
           className="hidden"
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
@@ -69,47 +97,51 @@ export function UploadZone({ photoUrl, onUpload, onRemove }: UploadZoneProps) {
   }
 
   return (
-    <motion.div
-      role="button"
-      tabIndex={0}
-      aria-label="Upload a photo — click, or drag and drop an image file"
-      onClick={() => inputRef.current?.click()}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+    <div>
+      <motion.div
+        role="button"
+        tabIndex={0}
+        aria-label="Upload a photo. Click, press Enter, or drag and drop an image file."
+        aria-describedby={error ? 'photo-upload-error' : undefined}
+        onClick={() => inputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
+        }}
+        onDragOver={(e) => {
           e.preventDefault();
-          inputRef.current?.click();
-        }
-      }}
-      onDragOver={(e) => {
-        e.preventDefault();
-        setIsDragging(true);
-      }}
-      onDragLeave={() => setIsDragging(false)}
-      onDrop={handleDrop}
-      animate={{ scale: isDragging ? 1.02 : 1 }}
-      className={cn(
-        'flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-10 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent',
-        isDragging ? 'border-brand-pink bg-brand-pink/5' : 'border-brand-primary/20 bg-brand-primary/5'
+          setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={handleDrop}
+        animate={{ y: isDragging ? -2 : 0 }}
+        className={cn(
+          'cursor-pointer border-2 border-dashed p-7 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink focus-visible:ring-offset-2 focus-visible:ring-offset-brand-offwhite',
+          isDragging ? 'border-brand-pink bg-brand-pink/5' : 'border-brand-primary bg-brand-primary/[0.04]'
+        )}
+      >
+        <p className="font-heading text-5xl font-bold uppercase leading-none text-brand-primary">Add Your Photo</p>
+        <p className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-pink">
+          JPG / PNG / WEBP
+        </p>
+        <p className="mx-auto mt-4 max-w-xs font-mono text-sm leading-relaxed text-brand-black/60">
+          Drop an image here or click to browse your device.
+        </p>
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/*"
+          className="hidden"
+          onChange={(e) => handleFile(e.target.files?.[0])}
+        />
+      </motion.div>
+      {error && (
+        <p id="photo-upload-error" className="mt-3 font-mono text-xs font-bold uppercase tracking-[0.08em] text-brand-pink">
+          {error}
+        </p>
       )}
-    >
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary/50">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="17 8 12 3 7 8" />
-          <line x1="12" y1="3" x2="12" y2="15" />
-        </svg>
-      </div>
-      <div>
-        <p className="font-heading text-lg font-bold uppercase text-brand-primary">Drop a photo</p>
-        <p className="text-sm opacity-70">or click to browse your device</p>
-      </div>
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        className="hidden"
-        onChange={(e) => handleFile(e.target.files?.[0])}
-      />
-    </motion.div>
+    </div>
   );
 }

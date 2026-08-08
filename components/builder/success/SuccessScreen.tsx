@@ -3,15 +3,15 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { PillButton } from '@/components/ui/PillButton';
+import { BuildActionButton } from '@/components/builder/BuildActionButton';
 import { ShareDialog } from '@/components/builder/dialogs/ShareDialog';
 import { DownloadDialog } from '@/components/builder/dialogs/DownloadDialog';
-import { useQrCode } from '@/lib/hooks/useQrCode';
 import { assetRegistry } from '@/lib/assets';
 import { Celebration } from './Celebration';
 import type { GenerateCardResult } from '@/lib/hooks/useGenerateCard';
 
 const successBg = assetRegistry['builder.card.success'];
+const logo = assetRegistry['builder.studio.logo.horizontal.cream'];
 
 interface SuccessScreenProps {
   result: GenerateCardResult;
@@ -25,12 +25,11 @@ export function SuccessScreen({ result, onCreateAnother }: SuccessScreenProps) {
   const [copyImageLabel, setCopyImageLabel] = useState('Copy Image');
 
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/id/${result.slug}` : '';
-  const qrDataUrl = useQrCode(shareUrl || null);
   const supportsCopyImage = typeof window !== 'undefined' && !!navigator.clipboard?.write && 'ClipboardItem' in window;
 
   const copyLink = async () => {
     await navigator.clipboard.writeText(shareUrl);
-    setCopyLabel('Copied!');
+    setCopyLabel('Copied');
     setTimeout(() => setCopyLabel('Copy Link'), 2000);
   };
 
@@ -39,92 +38,117 @@ export function SuccessScreen({ result, onCreateAnother }: SuccessScreenProps) {
       const response = await fetch(result.assetUrl);
       const blob = await response.blob();
       await navigator.clipboard.write([new ClipboardItem({ [blob.type]: blob })]);
-      setCopyImageLabel('Copied!');
+      setCopyImageLabel('Copied');
     } catch (err) {
       console.warn('Copy image failed', err);
-      setCopyImageLabel('Failed — try Download');
+      setCopyImageLabel('Use Download');
     } finally {
       setTimeout(() => setCopyImageLabel('Copy Image'), 2500);
     }
   };
 
   return (
-    <div 
-      className="relative flex min-h-screen flex-col items-center justify-center gap-8 bg-brand-primary px-4 py-16 text-center"
-      style={successBg ? { backgroundImage: `url('${successBg.path}')`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}
+    <div
+      className="relative isolate min-h-screen overflow-hidden bg-brand-primary px-4 py-6 text-brand-offwhite sm:px-6 md:px-8 lg:px-10"
+      style={
+        successBg
+          ? {
+              backgroundImage: `linear-gradient(rgba(11, 104, 57, 0.34), rgba(11, 104, 57, 0.76)), url('${successBg.path}')`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+            }
+          : undefined
+      }
     >
       <Celebration />
 
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="space-y-2"
-      >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-accent text-brand-black">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden>
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        </div>
-        <h1 className="font-heading text-4xl font-bold uppercase text-brand-white">Card minted</h1>
-        <p className="text-sm text-brand-white/70">Welcome to Hacker House Goa.</p>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.35, delay: 0.1 }}
-        className="w-full max-w-sm overflow-hidden rounded-2xl shadow-paper-xl"
-      >
-        <img src={result.assetUrl} alt="Your Builder Card" className="w-full" />
-      </motion.div>
-
-      <div className="flex w-full max-w-sm flex-col gap-3">
-        <div className="flex gap-3">
-          <PillButton onClick={() => setShowShare(true)} className="flex-1 bg-brand-accent">
-            Share
-          </PillButton>
-          <PillButton variant="outline" onClick={() => setShowDownload(true)} className="flex-1 border-brand-white/40 text-brand-white hover:bg-brand-white hover:text-brand-primary">
-            Download
-          </PillButton>
-        </div>
-        <div className="flex gap-3">
-          <PillButton variant="outline" size="sm" onClick={copyLink} className="flex-1 border-brand-white/30 text-brand-white/80 hover:bg-brand-white hover:text-brand-primary">
-            {copyLabel}
-          </PillButton>
-          {supportsCopyImage && (
-            <PillButton variant="outline" size="sm" onClick={copyImage} className="flex-1 border-brand-white/30 text-brand-white/80 hover:bg-brand-white hover:text-brand-primary">
-              {copyImageLabel}
-            </PillButton>
-          )}
-          <Link href={`/id/${result.slug}`} className="flex-1">
-            <PillButton variant="outline" size="sm" className="w-full border-brand-white/30 text-brand-white/80 hover:bg-brand-white hover:text-brand-primary">
-              Open Page
-            </PillButton>
-          </Link>
-        </div>
-      </div>
-
-      {qrDataUrl && (
-        <div className="flex flex-col items-center gap-2">
-          <img src={qrDataUrl} alt={`QR code linking to ${shareUrl}`} className="h-28 w-28 rounded-lg bg-brand-offwhite p-2" />
-          <p className="font-mono text-xs text-brand-white/50">Scan to view your share page</p>
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-center gap-4 font-mono text-sm">
-        <button
-          type="button"
-          onClick={onCreateAnother}
-          className="text-brand-white/70 underline-offset-4 transition-colors hover:text-brand-white hover:underline"
+      <header className="relative z-10 mx-auto flex max-w-[1500px] items-center justify-between border-b-2 border-brand-accent pb-4">
+        {logo && <img src={logo.path} alt="HH Goa Builder Studio" className="h-7 w-auto sm:h-8" />}
+        <Link
+          href="/radar"
+          className="border-b border-brand-accent pb-1 font-mono text-xs font-bold uppercase tracking-[0.14em] text-brand-offwhite/80 transition-colors hover:text-brand-accent"
         >
-          Create Another
-        </button>
-        <span className="text-brand-white/20">/</span>
-        <Link href="/radar" className="text-brand-white/70 underline-offset-4 transition-colors hover:text-brand-white hover:underline">
           View Radar
         </Link>
-      </div>
+      </header>
+
+      <main className="relative z-10 mx-auto grid max-w-[1500px] gap-8 py-10 lg:min-h-[calc(100vh-92px)] lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:py-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.32, ease: 'easeOut' }}
+          className="max-w-2xl"
+        >
+          <div className="border-y-2 border-brand-accent py-5">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
+              Builder Studio
+            </p>
+            <h1 className="mt-3 font-heading text-[clamp(4.8rem,11vw,10.5rem)] font-bold uppercase leading-[0.72]">
+              Your
+              <br />
+              Builder Pass
+              <br />
+              Is Ready
+            </h1>
+          </div>
+          <p className="mt-6 max-w-lg font-mono text-sm font-semibold leading-relaxed text-brand-offwhite/78 sm:text-base">
+            Welcome to Hacker House Goa. Download your pass, share it, or open the public identity page.
+          </p>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <BuildActionButton onClick={() => setShowDownload(true)}>Download Builder Pass</BuildActionButton>
+            <BuildActionButton tone="light" onClick={() => setShowShare(true)}>
+              Share
+            </BuildActionButton>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-4 font-mono text-xs font-bold uppercase tracking-[0.12em]">
+            <button
+              type="button"
+              onClick={copyLink}
+              className="border-b border-brand-accent pb-1 text-brand-offwhite/75 transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
+            >
+              {copyLabel}
+            </button>
+            {supportsCopyImage && (
+              <button
+                type="button"
+                onClick={copyImage}
+                className="border-b border-brand-accent pb-1 text-brand-offwhite/75 transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
+              >
+                {copyImageLabel}
+              </button>
+            )}
+            <Link
+              href={`/id/${result.slug}`}
+              className="border-b border-brand-accent pb-1 text-brand-offwhite/75 transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
+            >
+              Open Page
+            </Link>
+            <button
+              type="button"
+              onClick={onCreateAnother}
+              className="border-b border-brand-accent pb-1 text-brand-offwhite/75 transition-colors hover:text-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-pink"
+            >
+              Create Another
+            </button>
+          </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24, rotate: -3.5 }}
+          animate={{ opacity: 1, y: 0, rotate: -2.4 }}
+          transition={{ duration: 0.42, delay: 0.08, ease: 'easeOut' }}
+          className="relative mx-auto aspect-[2/3] w-[min(74vw,520px)] max-w-[520px] origin-center"
+        >
+          <div className="absolute inset-0 translate-x-5 translate-y-6 bg-brand-black/30" />
+          <img
+            src={result.assetUrl}
+            alt="Your generated Builder Pass"
+            className="relative z-10 h-full w-full border-2 border-brand-primary shadow-paper-xl"
+          />
+        </motion.div>
+      </main>
 
       {showShare && <ShareDialog slug={result.slug} onClose={() => setShowShare(false)} />}
       {showDownload && <DownloadDialog assetUrl={result.assetUrl} onClose={() => setShowDownload(false)} />}
