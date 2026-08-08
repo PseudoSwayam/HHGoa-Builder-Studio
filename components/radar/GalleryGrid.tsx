@@ -120,11 +120,11 @@ export function GalleryGrid() {
   }
 
   return (
-    <div className="mx-auto max-w-[1500px] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
-      <div className="grid gap-8 border-b-2 border-brand-primary pb-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+    <div id="builders" className="mx-auto max-w-[1500px] scroll-mt-6 px-5 py-7 sm:px-8 lg:px-12 lg:py-7">
+      <div className="grid gap-5 border-b-2 border-brand-primary pb-2 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
         <div>
           <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-brand-pink">Builder Wall</p>
-          <h2 className="mt-3 font-heading text-[clamp(4.6rem,9vw,8.2rem)] font-bold uppercase leading-[0.76] text-brand-primary">
+          <h2 className="mt-3 font-heading text-[clamp(3.8rem,6vw,5.8rem)] font-bold uppercase leading-[0.82] text-brand-primary">
             Who&apos;s
             <br />
             Building
@@ -212,7 +212,7 @@ export function GalleryGrid() {
           </button>
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-2 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredItems.map((item, index) => (
             <GalleryCard key={item.slug} {...item} index={index} />
           ))}

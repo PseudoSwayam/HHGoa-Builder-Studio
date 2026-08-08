@@ -37,7 +37,7 @@ export default function RadarPage() {
 
       <main>
         <section
-          className="relative -mt-[76px] min-h-[88svh] overflow-hidden pt-[76px]"
+          className="relative -mt-[76px] min-h-[70svh] overflow-hidden pt-[76px] sm:min-h-[66svh] lg:min-h-[40svh]"
           style={
             communityBg
               ? {
@@ -60,21 +60,21 @@ export default function RadarPage() {
             />
           )}
 
-          <div className="relative z-10 mx-auto grid min-h-[calc(88svh-76px)] max-w-[1500px] items-center gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:px-12">
-            <div className="max-w-3xl border-y-2 border-brand-accent py-6">
+          <div className="relative z-10 mx-auto grid min-h-[calc(70svh-76px)] max-w-[1500px] items-center gap-8 px-5 py-9 sm:min-h-[calc(66svh-76px)] sm:px-8 lg:min-h-[calc(40svh-76px)] lg:grid-cols-[0.92fr_1.08fr] lg:px-12 lg:py-4">
+            <div className="max-w-3xl border-y-2 border-brand-accent py-5 lg:py-4">
               <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-brand-accent">
                 Builder Studio / Hacker House Goa
               </p>
-              <h1 className="mt-3 font-heading text-[clamp(5rem,12vw,10.6rem)] font-bold uppercase leading-[0.72]">
+              <h1 className="mt-3 font-heading text-[clamp(4.8rem,8.5vw,8.2rem)] font-bold uppercase leading-[0.74]">
                 Builder
                 <br />
                 Radar
               </h1>
-              <p className="mt-6 max-w-xl font-mono text-sm font-semibold leading-relaxed text-brand-offwhite/80 sm:text-base">
+              <p className="mt-4 max-w-xl font-mono text-sm font-semibold leading-relaxed text-brand-offwhite/80 sm:text-base">
                 Explore the builders, makers, and curious minds shaping Hacker House Goa. Every signal on the Radar
                 leads to a real Builder Pass.
               </p>
-              <a href={CREATE_YOURS_URL} className={`${linkButtonClass} mt-8`}>
+              <a href={CREATE_YOURS_URL} className={`${linkButtonClass} mt-6`}>
                 Create Your Builder Pass
               </a>
             </div>
