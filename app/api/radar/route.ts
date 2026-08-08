@@ -5,12 +5,12 @@ import { supabase } from '@/lib/supabase/server';
 export async function GET(req: Request) {
   try {
     const { searchParams } = new URL(req.url);
-    const limit = parseInt(searchParams.get('limit') || '20', 10);
+    const limit = Math.min(parseInt(searchParams.get('limit') || '24', 10), 60);
     const cursorId = searchParams.get('cursor');
 
     let query = supabase
       .from('builder_cards')
-      .select('*')
+      .select('*', { count: 'exact' })
       .neq('image_url', '') // exclude reserved-but-never-finalized rows (see /api/cards/reserve)
       .order('created_at', { ascending: false })
       .limit(limit);
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
       }
     }
 
-    const { data: items, error } = await query;
+    const { data: items, error, count } = await query;
     if (error) throw error;
 
     const formattedItems = (items || []).map(item => ({
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
 
     const nextCursor = items && items.length === limit ? items[items.length - 1].id : null;
 
-    return NextResponse.json({ items: formattedItems, nextCursor });
+    return NextResponse.json({ items: formattedItems, nextCursor, totalCount: cursorId ? undefined : count });
   } catch (error) {
     console.error('Radar feed error:', error);
     return NextResponse.json({ error: error instanceof Error ? error.message : 'Unknown error' }, { status: 500 });
