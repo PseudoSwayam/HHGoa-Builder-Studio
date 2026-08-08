@@ -1,11 +1,11 @@
 # Asset Library Report
-Generated at: 2026-08-08T14:01:30.587Z
+Generated at: 2026-08-08T14:38:22.440Z
 
 ## Summary
 - **Total Assets**: 190
 - **Total Storage Size**: 22.11 MB
 - **Validation Failures**: 0
-- **Validation Warnings**: 60
+- **Validation Warnings**: 24
 
 ## Category Distribution
 - backgrounds: 9
@@ -42,52 +42,16 @@ Generated at: 2026-08-08T14:01:30.587Z
 - illo.workspace
 
 **Unused Assets** (Candidates for removal):
-- brand.stacked.forest
-- brand.stacked.mono
-- brand.sun.forest
-- brand.sun.mono
-- corner.palm.br
-- corner.palm.tr
-- flying.birds.b
-- flying.birds.c
-- medium.palm.right
-- small.palm.right
-- tropical.cloud.b
-- tropical.cloud.c
-- identity.builder.id.chip
-- identity.generated.by.builder.studio
-- identity.verified.stamp
-- illo.corner.palm.bl
-- illo.corner.palm.br
-- illo.corner.palm.tl
-- illo.corner.palm.tr
-- illo.flying.birds.a
-- illo.flying.birds.b
-- illo.flying.birds.c
-- illo.hero.palm.left
-- illo.hero.palm.right
-- illo.medium.palm.left
-- illo.medium.palm.right
-- illo.minimal.sun
-- illo.ocean.wave.divider
-- illo.palm.border
-- illo.palm.crown
-- illo.palm.divider
-- illo.palm.frond
-- illo.palm.leaf.cluster
-- illo.palm.silhouette
-- illo.small.palm.left
-- illo.small.palm.right
-- illo.small.tropical.plants
-- illo.tropical.bush
-- illo.tropical.cloud.a
-- illo.tropical.cloud.b
-- illo.tropical.cloud.c
-- illo.tropical.frame.decoration
-- illo.tropical.pattern.tile
-- illo.tropical.sun
-- illo.wave.pattern
-- goa.hindi
+- brand.plate.forest
+- brand.plate.mono
+- builder.studio.icon.sun.cream
+- builder.studio.icon.sun.forest
+- builder.studio.icon.sun.mono
+- builder.studio.logo.horizontal.mono
+- builder.studio.logo.stacked.forest
+- builder.studio.logo.stacked.mono
+- builder.studio.brand.plate.forest
+- builder.studio.brand.plate.mono
 
 ## Build Status
 ✅ PASSED
