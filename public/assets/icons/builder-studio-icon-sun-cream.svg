@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none" role="img" aria-labelledby="t">
+  <title id="t">HH Goa Builder Studio sun mark</title>
+  <g id="sun" transform="translate(4,4)">
+    <circle cx="66" cy="66" r="64" stroke="#FEE101" stroke-width="4"></circle>
+    <path d="M22 82a44 44 0 0 1 88 0Z" fill="#FEE101"></path>
+    <g stroke="#FEE101" stroke-width="4" stroke-linecap="round">
+      <path d="M66 8v14M28 22l9 10M104 22l-9 10M12 52l13 5M120 52l-13 5"></path>
+      <path d="M14 94h18M100 94h18"></path>
+    </g>
+  </g></svg>

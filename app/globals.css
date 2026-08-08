@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-primary: #0B6839;
+    --brand-accent: #FEE101;
+    --brand-goldenrod: #EDD723;
+    --brand-offwhite: #FFFBE8;
+    --brand-white: #FFFFFF;
+    --brand-black: #000000;
+    --brand-pink: #FF0080;
+  }
+
+  body {
+    background-color: var(--brand-primary);
+    color: var(--brand-white);
+    font-family: var(--font-victor-mono), monospace;
+  }
+}
+
+@layer utilities {
+  .shadow-paper-sm {
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.2);
+  }
+  .shadow-paper-md {
+    box-shadow: 6px 8px 0 rgba(0, 0, 0, 0.25);
+  }
+  .shadow-paper-lg {
+    box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.25);
+  }
+  .shadow-paper-xl {
+    box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.25);
+  }
+  .shadow-pin {
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+  }
+  .shadow-badge {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  }
+  .shadow-chevron {
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.15);
+  }
+}

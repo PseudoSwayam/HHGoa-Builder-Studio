@@ -1,0 +1,611 @@
+{
+  "brand.plate.cream": {
+    "path": "/assets/brand/brand-plate-cream.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 480,
+    "height": 230
+  },
+  "brand.plate.forest": {
+    "path": "/assets/brand/brand-plate-forest.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 480,
+    "height": 230
+  },
+  "brand.plate.mono": {
+    "path": "/assets/brand/brand-plate-mono.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 480,
+    "height": 230
+  },
+  "brand.sun.cream": {
+    "path": "/assets/brand/brand-sun-cream.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 140,
+    "height": 140
+  },
+  "brand.sun.forest": {
+    "path": "/assets/brand/brand-sun-forest.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 140,
+    "height": 140
+  },
+  "brand.sun.mono": {
+    "path": "/assets/brand/brand-sun-mono.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 140,
+    "height": 140
+  },
+  "brand.horizontal.cream": {
+    "path": "/assets/brand/brand-horizontal-cream.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 511,
+    "height": 132
+  },
+  "brand.horizontal.forest": {
+    "path": "/assets/brand/brand-horizontal-forest.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 511,
+    "height": 132
+  },
+  "brand.horizontal.mono": {
+    "path": "/assets/brand/brand-horizontal-mono.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 511,
+    "height": 132
+  },
+  "brand.stacked.cream": {
+    "path": "/assets/brand/brand-stacked-cream.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 336,
+    "height": 193
+  },
+  "brand.stacked.forest": {
+    "path": "/assets/brand/brand-stacked-forest.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 336,
+    "height": 193
+  },
+  "brand.stacked.mono": {
+    "path": "/assets/brand/brand-stacked-mono.svg",
+    "kind": "svg",
+    "category": "brand",
+    "width": 336,
+    "height": 193
+  },
+  "frame.avatar.ring": {
+    "path": "/assets/frames/frame-avatar-ring.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 240,
+    "height": 240
+  },
+  "frame.frame.bottom": {
+    "path": "/assets/frames/frame-frame-bottom.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 1080,
+    "height": 96
+  },
+  "frame.frame.corner": {
+    "path": "/assets/frames/frame-frame-corner.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 160,
+    "height": 160
+  },
+  "frame.frame.divider": {
+    "path": "/assets/frames/frame-frame-divider.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 1080,
+    "height": 48
+  },
+  "frame.frame.left": {
+    "path": "/assets/frames/frame-frame-left.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 96,
+    "height": 1080
+  },
+  "frame.frame.right": {
+    "path": "/assets/frames/frame-frame-right.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 96,
+    "height": 1080
+  },
+  "frame.frame.top": {
+    "path": "/assets/frames/frame-frame-top.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 1080,
+    "height": 96
+  },
+  "frame.gradient.overlay": {
+    "path": "/assets/frames/frame-gradient-overlay.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 1080,
+    "height": 440
+  },
+  "frame.paper.overlay": {
+    "path": "/assets/frames/frame-paper-overlay.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 1080,
+    "height": 1080
+  },
+  "frame.photo.safe.mask": {
+    "path": "/assets/frames/frame-photo-safe-mask.svg",
+    "kind": "svg",
+    "category": "frames",
+    "width": 1080,
+    "height": 1080
+  },
+  "identity.builder.id.badge": {
+    "path": "/assets/identity/identity-builder-id-badge.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 312,
+    "height": 132
+  },
+  "identity.builder.id.chip": {
+    "path": "/assets/identity/identity-builder-id-chip.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 236,
+    "height": 56
+  },
+  "identity.builder.number.ribbon": {
+    "path": "/assets/identity/identity-builder-number-ribbon.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 280,
+    "height": 96
+  },
+  "identity.seal": {
+    "path": "/assets/identity/identity-seal.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 240,
+    "height": 240
+  },
+  "identity.builder.watermark": {
+    "path": "/assets/identity/identity-builder-watermark.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 400,
+    "height": 96
+  },
+  "identity.generated.by.builder.studio": {
+    "path": "/assets/identity/identity-generated-by-builder-studio.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 420,
+    "height": 40
+  },
+  "identity.verified.builder.badge": {
+    "path": "/assets/identity/identity-verified-builder-badge.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 200,
+    "height": 200
+  },
+  "identity.verified.stamp": {
+    "path": "/assets/identity/identity-verified-stamp.svg",
+    "kind": "svg",
+    "category": "identity",
+    "width": 272,
+    "height": 136
+  },
+  "icon.app.icon": {
+    "path": "/assets/icons/icon-app-icon.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 512,
+    "height": 512
+  },
+  "icon.download.glyph": {
+    "path": "/assets/icons/icon-download-glyph.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.favicon": {
+    "path": "/assets/icons/icon-favicon.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 32,
+    "height": 32
+  },
+  "icon.loader": {
+    "path": "/assets/icons/icon-loader.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.palm.glyph": {
+    "path": "/assets/icons/icon-palm-glyph.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.share.glyph": {
+    "path": "/assets/icons/icon-share-glyph.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.sparkle": {
+    "path": "/assets/icons/icon-sparkle.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.success.mark": {
+    "path": "/assets/icons/icon-success-mark.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.sun.glyph": {
+    "path": "/assets/icons/icon-sun-glyph.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "icon.verified.glyph": {
+    "path": "/assets/icons/icon-verified-glyph.svg",
+    "kind": "svg",
+    "category": "icons",
+    "width": 48,
+    "height": 48
+  },
+  "social.sticker": {
+    "path": "/assets/social/social-sticker.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 236,
+    "height": 236
+  },
+  "social.community.spotlight.banner": {
+    "path": "/assets/social/social-community-spotlight-banner.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 960,
+    "height": 152
+  },
+  "social.featured.builder.banner": {
+    "path": "/assets/social/social-featured-builder-banner.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 960,
+    "height": 152
+  },
+  "social.frameingoa.sticker": {
+    "path": "/assets/social/social-frameingoa-sticker.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 320,
+    "height": 132
+  },
+  "social.share.success.sticker": {
+    "path": "/assets/social/social-share-success-sticker.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 220,
+    "height": 220
+  },
+  "social.social.footer": {
+    "path": "/assets/social/social-social-footer.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 1080,
+    "height": 112
+  },
+  "social.x.share.decoration": {
+    "path": "/assets/social/social-x-share-decoration.svg",
+    "kind": "svg",
+    "category": "social",
+    "width": 380,
+    "height": 84
+  },
+  "illo.builder.card.success": {
+    "path": "/assets/illustrations/illo-builder-card-success.png",
+    "kind": "png",
+    "category": "illustrations",
+    "width": 1672,
+    "height": 941
+  },
+  "illo.community.page": {
+    "path": "/assets/illustrations/illo-community-page.png",
+    "kind": "png",
+    "category": "illustrations",
+    "width": 1672,
+    "height": 941
+  },
+  "illo.hero.page": {
+    "path": "/assets/illustrations/illo-hero-page.png",
+    "kind": "png",
+    "category": "illustrations",
+    "width": 1254,
+    "height": 1254
+  },
+  "illo.onboarding": {
+    "path": "/assets/illustrations/illo-onboarding.png",
+    "kind": "png",
+    "category": "illustrations",
+    "width": 1672,
+    "height": 941
+  },
+  "illo.workspace": {
+    "path": "/assets/illustrations/illo-workspace.png",
+    "kind": "png",
+    "category": "illustrations",
+    "width": 1672,
+    "height": 941
+  },
+  "illo.corner.palm.bl": {
+    "path": "/assets/illustrations/illo-corner-palm-bl.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 220,
+    "height": 220
+  },
+  "illo.corner.palm.br": {
+    "path": "/assets/illustrations/illo-corner-palm-br.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 220,
+    "height": 220
+  },
+  "illo.corner.palm.tl": {
+    "path": "/assets/illustrations/illo-corner-palm-tl.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 220,
+    "height": 220
+  },
+  "illo.corner.palm.tr": {
+    "path": "/assets/illustrations/illo-corner-palm-tr.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 220,
+    "height": 220
+  },
+  "illo.leaf.divider": {
+    "path": "/assets/illustrations/illo-leaf-divider.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 1000,
+    "height": 73.85
+  },
+  "illo.palm.border": {
+    "path": "/assets/illustrations/illo-palm-border.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 1200,
+    "height": 150
+  },
+  "illo.palm.divider": {
+    "path": "/assets/illustrations/illo-palm-divider.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 720,
+    "height": 92
+  },
+  "illo.palm.pattern": {
+    "path": "/assets/illustrations/illo-palm-pattern.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 400,
+    "height": 400
+  },
+  "illo.tropical.frame.decoration": {
+    "path": "/assets/illustrations/illo-tropical-frame-decoration.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 1080,
+    "height": 1080
+  },
+  "illo.tropical.pattern.tile": {
+    "path": "/assets/illustrations/illo-tropical-pattern-tile.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 260,
+    "height": 260
+  },
+  "illo.wave.pattern": {
+    "path": "/assets/illustrations/illo-wave-pattern.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 300,
+    "height": 200
+  },
+  "illo.beach.horizon": {
+    "path": "/assets/illustrations/illo-beach-horizon.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 1200,
+    "height": 240
+  },
+  "illo.coconut": {
+    "path": "/assets/illustrations/illo-coconut.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 96,
+    "height": 96
+  },
+  "illo.flying.birds.a": {
+    "path": "/assets/illustrations/illo-flying-birds-a.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 54,
+    "height": 26
+  },
+  "illo.flying.birds.b": {
+    "path": "/assets/illustrations/illo-flying-birds-b.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 120,
+    "height": 52
+  },
+  "illo.flying.birds.c": {
+    "path": "/assets/illustrations/illo-flying-birds-c.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 190,
+    "height": 76
+  },
+  "illo.island.silhouette": {
+    "path": "/assets/illustrations/illo-island-silhouette.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 258,
+    "height": 81
+  },
+  "illo.minimal.sun": {
+    "path": "/assets/illustrations/illo-minimal-sun.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 240,
+    "height": 125
+  },
+  "illo.ocean.wave.divider": {
+    "path": "/assets/illustrations/illo-ocean-wave-divider.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 276,
+    "height": 90
+  },
+  "illo.small.tropical.plants": {
+    "path": "/assets/illustrations/illo-small-tropical-plants.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 210,
+    "height": 112
+  },
+  "illo.tropical.bush": {
+    "path": "/assets/illustrations/illo-tropical-bush.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 100,
+    "height": 100
+  },
+  "illo.tropical.cloud.a": {
+    "path": "/assets/illustrations/illo-tropical-cloud-a.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 200,
+    "height": 84
+  },
+  "illo.tropical.cloud.b": {
+    "path": "/assets/illustrations/illo-tropical-cloud-b.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 260,
+    "height": 66
+  },
+  "illo.tropical.cloud.c": {
+    "path": "/assets/illustrations/illo-tropical-cloud-c.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 132,
+    "height": 62
+  },
+  "illo.tropical.sun": {
+    "path": "/assets/illustrations/illo-tropical-sun.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 240,
+    "height": 170
+  },
+  "illo.hero.palm.left": {
+    "path": "/assets/illustrations/illo-hero-palm-left.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 230,
+    "height": 225
+  },
+  "illo.hero.palm.right": {
+    "path": "/assets/illustrations/illo-hero-palm-right.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 230,
+    "height": 225
+  },
+  "illo.medium.palm.left": {
+    "path": "/assets/illustrations/illo-medium-palm-left.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 90,
+    "height": 210
+  },
+  "illo.medium.palm.right": {
+    "path": "/assets/illustrations/illo-medium-palm-right.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 90,
+    "height": 210
+  },
+  "illo.palm.crown": {
+    "path": "/assets/illustrations/illo-palm-crown.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 276,
+    "height": 126
+  },
+  "illo.palm.frond": {
+    "path": "/assets/illustrations/illo-palm-frond.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 161,
+    "height": 44
+  },
+  "illo.palm.leaf.cluster": {
+    "path": "/assets/illustrations/illo-palm-leaf-cluster.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 100,
+    "height": 100
+  },
+  "illo.palm.silhouette": {
+    "path": "/assets/illustrations/illo-palm-silhouette.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 230,
+    "height": 225
+  },
+  "illo.small.palm.left": {
+    "path": "/assets/illustrations/illo-small-palm-left.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 102,
+    "height": 120
+  },
+  "illo.small.palm.right": {
+    "path": "/assets/illustrations/illo-small-palm-right.svg",
+    "kind": "svg",
+    "category": "illustrations",
+    "width": 102,
+    "height": 120
+  }
+}

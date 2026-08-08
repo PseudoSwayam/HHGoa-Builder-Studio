@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // By default, deny all reads and writes
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Builder profiles/cards
+    // Only readable if active. Writes are strictly Admin SDK only.
+    match /cards/{cardId} {
+      allow read: if resource.data.status == 'active';
+      allow write: if false; // Admin SDK bypasses rules entirely
+    }
+
+    // Slugs for resolving /b/slug-name to card IDs
+    // Publicly readable for resolution. Writes Admin SDK only.
+    match /slugs/{slug} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,533 @@
+{
+ "tokens": {
+  "--hh-forest": "#0B6839",
+  "--hh-green-2": "#9AC95F",
+  "--hh-leaf": "#40A75E",
+  "--hh-sun": "#FEE101",
+  "--hh-pink": "#FF0080",
+  "--hh-cream": "#FFFBE8",
+  "--hh-ink": "#000000"
+ },
+ "groups": {
+  "palms": [
+   {
+    "file": "hero-palm-left.svg",
+    "name": "hero-palm-left",
+    "vb": "0 0 230 225",
+    "layers": [
+     "fill",
+     "highlight",
+     "line"
+    ],
+    "kb": 6.7,
+    "nodes": 356,
+    "usage": "Landing hero corner, full-bleed section edge",
+    "padding": "8% of width",
+    "sizes": "320–900px wide",
+    "provenance": "Traced from Sun rise illustration"
+   },
+   {
+    "file": "hero-palm-right.svg",
+    "name": "hero-palm-right",
+    "vb": "0 0 230 225",
+    "layers": [
+     "fill",
+     "highlight",
+     "line"
+    ],
+    "kb": 6.7,
+    "nodes": 356,
+    "usage": "Mirror of hero-palm-left for the opposite edge",
+    "padding": "8% of width",
+    "sizes": "320–900px wide",
+    "provenance": "Mirrored artwork"
+   },
+   {
+    "file": "medium-palm-left.svg",
+    "name": "medium-palm-left",
+    "vb": "0 0 90 210",
+    "layers": [
+     "fill",
+     "line"
+    ],
+    "kb": 10.9,
+    "nodes": 563,
+    "usage": "Card art, dashboard empty state, mid-ground scenery",
+    "padding": "6%",
+    "sizes": "120–320px wide",
+    "provenance": "Traced, mid-ground palm"
+   },
+   {
+    "file": "medium-palm-right.svg",
+    "name": "medium-palm-right",
+    "vb": "0 0 90 210",
+    "layers": [
+     "fill",
+     "line"
+    ],
+    "kb": 10.9,
+    "nodes": 563,
+    "usage": "Mirror pair for balanced compositions",
+    "padding": "6%",
+    "sizes": "120–320px wide",
+    "provenance": "Mirrored artwork"
+   },
+   {
+    "file": "palm-crown.svg",
+    "name": "palm-crown",
+    "vb": "0 0 276 126",
+    "layers": [
+     "fill",
+     "line"
+    ],
+    "kb": 5.3,
+    "nodes": 255,
+    "usage": "Top-edge decoration, avatar-ring crest, corner source",
+    "padding": "6%",
+    "sizes": "160–480px wide",
+    "provenance": "Traced crown of the hero palm"
+   },
+   {
+    "file": "palm-frond.svg",
+    "name": "palm-frond",
+    "vb": "0 0 161 44",
+    "layers": [
+     "frond"
+    ],
+    "kb": 0.7,
+    "nodes": 24,
+    "usage": "Divider unit, list bullet, corner accent",
+    "padding": "4%",
+    "sizes": "48–200px wide",
+    "provenance": "Single frond ring lifted from the traced crown"
+   },
+   {
+    "file": "palm-leaf-cluster.svg",
+    "name": "palm-leaf-cluster",
+    "vb": "8 46 128 78",
+    "layers": [
+     "fill",
+     "line"
+    ],
+    "kb": 5.3,
+    "nodes": 255,
+    "usage": "Small foliage accent beside copy",
+    "padding": "6%",
+    "sizes": "96–260px wide",
+    "provenance": "Window onto the traced crown — real notched fronds"
+   },
+   {
+    "file": "palm-silhouette.svg",
+    "name": "palm-silhouette",
+    "vb": "0 0 230 225",
+    "layers": [
+     "silhouette"
+    ],
+    "kb": 3.8,
+    "nodes": 203,
+    "usage": "Watermark, single-colour print, dense small-size mass",
+    "padding": "8%",
+    "sizes": "24–2048px",
+    "provenance": "Union silhouette of the hero palm"
+   },
+   {
+    "file": "small-palm-left.svg",
+    "name": "small-palm-left",
+    "vb": "0 0 102 120",
+    "layers": [
+     "fill"
+    ],
+    "kb": 1.5,
+    "nodes": 67,
+    "usage": "Inline accent, border unit, badge motif",
+    "padding": "4%",
+    "sizes": "40–120px wide",
+    "provenance": "Traced, distant palm (flat, no outline — matches source at this scale)"
+   },
+   {
+    "file": "small-palm-right.svg",
+    "name": "small-palm-right",
+    "vb": "0 0 102 120",
+    "layers": [
+     "fill"
+    ],
+    "kb": 1.5,
+    "nodes": 67,
+    "usage": "Mirror pair",
+    "padding": "4%",
+    "sizes": "40–120px wide",
+    "provenance": "Mirrored artwork"
+   }
+  ],
+  "nature": [
+   {
+    "file": "beach-horizon.svg",
+    "name": "beach-horizon",
+    "vb": "0 0 1200 240",
+    "layers": [
+     "sand",
+     "waves"
+    ],
+    "kb": 0.5,
+    "nodes": 4,
+    "usage": "Full-width base band on a green ground",
+    "padding": "0 — designed to bleed",
+    "sizes": "600–2048px wide",
+    "provenance": "Drawn in-language (source band is scene-specific)"
+   },
+   {
+    "file": "coconut.svg",
+    "name": "coconut",
+    "vb": "0 0 96 96",
+    "layers": [
+     "shell",
+     "eyes"
+    ],
+    "kb": 0.5,
+    "nodes": 0,
+    "usage": "Bullet, badge, list marker",
+    "padding": "10%",
+    "sizes": "24–96px",
+    "provenance": "Drawn in-language — no coconut exists in the source"
+   },
+   {
+    "file": "flying-birds-a.svg",
+    "name": "flying-birds-a",
+    "vb": "0 0 54 26",
+    "layers": [
+     "birds"
+    ],
+    "kb": 0.3,
+    "nodes": 1,
+    "usage": "Single bird, sky punctuation",
+    "padding": "8%",
+    "sizes": "24–120px wide",
+    "provenance": "Drawn in-language — no birds in the source"
+   },
+   {
+    "file": "flying-birds-b.svg",
+    "name": "flying-birds-b",
+    "vb": "0 0 120 52",
+    "layers": [
+     "birds"
+    ],
+    "kb": 0.5,
+    "nodes": 2,
+    "usage": "Bird pair",
+    "padding": "8%",
+    "sizes": "48–180px wide",
+    "provenance": "Drawn in-language"
+   },
+   {
+    "file": "flying-birds-c.svg",
+    "name": "flying-birds-c",
+    "vb": "0 0 190 76",
+    "layers": [
+     "birds"
+    ],
+    "kb": 0.8,
+    "nodes": 4,
+    "usage": "Flock, empty state or hero sky",
+    "padding": "8%",
+    "sizes": "80–280px wide",
+    "provenance": "Drawn in-language"
+   },
+   {
+    "file": "island-silhouette.svg",
+    "name": "island-silhouette",
+    "vb": "0 0 258 81",
+    "layers": [
+     "fill"
+    ],
+    "kb": 0.6,
+    "nodes": 16,
+    "usage": "Distant background accent behind content",
+    "padding": "6%",
+    "sizes": "120–520px wide",
+    "provenance": "Traced headland"
+   },
+   {
+    "file": "minimal-sun.svg",
+    "name": "minimal-sun",
+    "vb": "0 0 240 125",
+    "layers": [
+     "highlight"
+    ],
+    "kb": 0.6,
+    "nodes": 19,
+    "usage": "24px icon, avatar ring, favicon, inline mark",
+    "padding": "8%",
+    "sizes": "24–240px wide",
+    "provenance": "Traced disc only, 18 nodes"
+   },
+   {
+    "file": "ocean-wave-divider.svg",
+    "name": "ocean-wave-divider",
+    "vb": "0 0 276 90",
+    "layers": [
+     "highlight"
+    ],
+    "kb": 1.2,
+    "nodes": 53,
+    "usage": "Divider under section headings",
+    "padding": "5%",
+    "sizes": "200–900px wide",
+    "provenance": "Traced sun reflection bars"
+   },
+   {
+    "file": "small-tropical-plants.svg",
+    "name": "small-tropical-plants",
+    "vb": "0 0 210 112",
+    "layers": [
+     "fill",
+     "line"
+    ],
+    "kb": 2.5,
+    "nodes": 107,
+    "usage": "Ground accent at a card base",
+    "padding": "6%",
+    "sizes": "80–240px wide",
+    "provenance": "Traced beach planting"
+   },
+   {
+    "file": "tropical-bush.svg",
+    "name": "tropical-bush",
+    "vb": "96 40 176 84",
+    "layers": [
+     "fill",
+     "line"
+    ],
+    "kb": 5.3,
+    "nodes": 255,
+    "usage": "Ground foliage cluster",
+    "padding": "6%",
+    "sizes": "96–300px wide",
+    "provenance": "Window onto the traced crown"
+   },
+   {
+    "file": "tropical-cloud-a.svg",
+    "name": "tropical-cloud-a",
+    "vb": "0 0 200 84",
+    "layers": [
+     "cloud"
+    ],
+    "kb": 0.4,
+    "nodes": 1,
+    "usage": "Sky accent on green, three-bump form",
+    "padding": "6%",
+    "sizes": "80–400px wide",
+    "provenance": "Drawn in-language — no clouds in the source"
+   },
+   {
+    "file": "tropical-cloud-b.svg",
+    "name": "tropical-cloud-b",
+    "vb": "0 0 260 66",
+    "layers": [
+     "cloud"
+    ],
+    "kb": 0.4,
+    "nodes": 1,
+    "usage": "Low wide sky accent",
+    "padding": "6%",
+    "sizes": "80–400px wide",
+    "provenance": "Drawn in-language"
+   },
+   {
+    "file": "tropical-cloud-c.svg",
+    "name": "tropical-cloud-c",
+    "vb": "0 0 132 62",
+    "layers": [
+     "cloud"
+    ],
+    "kb": 0.4,
+    "nodes": 1,
+    "usage": "Small sky accent",
+    "padding": "6%",
+    "sizes": "60–260px wide",
+    "provenance": "Drawn in-language"
+   },
+   {
+    "file": "tropical-sun.svg",
+    "name": "tropical-sun",
+    "vb": "0 0 240 170",
+    "layers": [
+     "highlight"
+    ],
+    "kb": 1.4,
+    "nodes": 66,
+    "usage": "Section header crest, share-card sun",
+    "padding": "6%",
+    "sizes": "120–720px wide",
+    "provenance": "Traced from the hero sunburst"
+   }
+  ],
+  "decoration": [
+   {
+    "file": "corner-palm-bl.svg",
+    "name": "corner-palm-bl",
+    "vb": "0 0 220 220",
+    "layers": [
+     "crown",
+     "motif"
+    ],
+    "kb": 9.2,
+    "nodes": 325,
+    "usage": "Frame corner, bottom-left",
+    "padding": "0",
+    "sizes": "96–360px",
+    "provenance": "Composed from the traced crown"
+   },
+   {
+    "file": "corner-palm-br.svg",
+    "name": "corner-palm-br",
+    "vb": "0 0 220 220",
+    "layers": [
+     "crown",
+     "motif"
+    ],
+    "kb": 9.4,
+    "nodes": 325,
+    "usage": "Frame corner, bottom-right",
+    "padding": "0",
+    "sizes": "96–360px",
+    "provenance": "Composed from the traced crown"
+   },
+   {
+    "file": "corner-palm-tl.svg",
+    "name": "corner-palm-tl",
+    "vb": "0 0 220 220",
+    "layers": [
+     "crown",
+     "motif"
+    ],
+    "kb": 9.2,
+    "nodes": 325,
+    "usage": "Frame corner, top-left",
+    "padding": "0 — anchors to the corner",
+    "sizes": "96–360px",
+    "provenance": "Composed from the traced crown"
+   },
+   {
+    "file": "corner-palm-tr.svg",
+    "name": "corner-palm-tr",
+    "vb": "0 0 220 220",
+    "layers": [
+     "crown",
+     "motif"
+    ],
+    "kb": 9.5,
+    "nodes": 325,
+    "usage": "Frame corner, top-right",
+    "padding": "0",
+    "sizes": "96–360px",
+    "provenance": "Composed from the traced crown"
+   },
+   {
+    "file": "leaf-divider.svg",
+    "name": "leaf-divider",
+    "vb": "0 0 1000 73.85",
+    "layers": [
+     "rules",
+     "motifs"
+    ],
+    "kb": 28,
+    "nodes": 763,
+    "usage": "Official motif rule between sections",
+    "padding": "0 horizontal · 24px vertical",
+    "sizes": "Any width — repeat the tile",
+    "provenance": "Motif tile extracted from your Decorative Divider"
+   },
+   {
+    "file": "palm-border.svg",
+    "name": "palm-border",
+    "vb": "0 0 1200 150",
+    "layers": [
+     "rule",
+     "motifs",
+     "palms"
+    ],
+    "kb": 19.3,
+    "nodes": 614,
+    "usage": "Footer or base border strip",
+    "padding": "0 — full bleed",
+    "sizes": "Any width",
+    "provenance": "Composed: traced palms + official motif"
+   },
+   {
+    "file": "palm-divider.svg",
+    "name": "palm-divider",
+    "vb": "0 0 720 92",
+    "layers": [
+     "rules",
+     "motif",
+     "fronds"
+    ],
+    "kb": 4.2,
+    "nodes": 121,
+    "usage": "Centred divider for headings",
+    "padding": "16px",
+    "sizes": "320–900px wide",
+    "provenance": "Composed: traced fronds + official motif"
+   },
+   {
+    "file": "palm-pattern.svg",
+    "name": "palm-pattern",
+    "vb": "0 0 400 400",
+    "layers": [
+     "palms",
+     "motifs"
+    ],
+    "kb": 8.6,
+    "nodes": 273,
+    "usage": "Repeat-safe background tile",
+    "padding": "Motifs inset",
+    "sizes": "Tile at 200–500px",
+    "provenance": "Composed: traced palms + motif"
+   },
+   {
+    "file": "tropical-frame-decoration.svg",
+    "name": "tropical-frame-decoration",
+    "vb": "0 0 1080 1080",
+    "layers": [
+     "edge-motifs",
+     "corner-crowns"
+    ],
+    "kb": 154.9,
+    "nodes": 4333,
+    "usage": "Builder ID / #FrameInGoa photo frame — centre is hollow",
+    "padding": "Keep-clear centre 780×780",
+    "sizes": "512–2048px square",
+    "provenance": "Composed: 4 corner crowns + motif runs"
+   },
+   {
+    "file": "tropical-pattern-tile.svg",
+    "name": "tropical-pattern-tile",
+    "vb": "0 0 260 260",
+    "layers": [
+     "motifs",
+     "fronds"
+    ],
+    "kb": 11,
+    "nodes": 301,
+    "usage": "Dense motif tile for cards and share art",
+    "padding": "Motifs inset",
+    "sizes": "Tile at 130–320px",
+    "provenance": "Composed: official motif grid + frond"
+   },
+   {
+    "file": "wave-pattern.svg",
+    "name": "wave-pattern",
+    "vb": "0 0 300 200",
+    "layers": [
+     "waves"
+    ],
+    "kb": 2.7,
+    "nodes": 106,
+    "usage": "Repeat-safe background tile",
+    "padding": "Motifs inset — no edge crossing",
+    "sizes": "Tile at 150–400px",
+    "provenance": "Composed from the traced wave bars"
+   }
+  ]
+ }
+}

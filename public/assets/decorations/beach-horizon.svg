@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" fill="none" role="img" aria-labelledby="t">
+  <title id="t">HH Goa beach horizon</title>
+  <g id="sand"><path d="M0 86q150 -34 300 -10t300 18 300 -16 300 -24v186H0Z" style="fill:var(--hh-cream, #FFFBE8)"></path></g>
+  <g id="waves" fill="none" style="stroke:var(--hh-cream, #FFFBE8)" stroke-width="5" stroke-linecap="round"><path d="M110 48q44 -14 88 0t88 0"></path><path d="M740 30q44 -14 88 0t88 0"></path><path d="M420 22q40 -12 80 0"></path></g>
+</svg>
