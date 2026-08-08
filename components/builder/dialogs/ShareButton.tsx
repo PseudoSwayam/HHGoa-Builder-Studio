@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { PillButton } from '@/components/ui/PillButton';
 import { ShareDialog } from './ShareDialog';
 
-export function ShareButton({ slug, className }: { slug: string; className?: string }) {
+export function ShareButton({ slug, assetUrl, className }: { slug: string; assetUrl?: string; className?: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -12,7 +12,7 @@ export function ShareButton({ slug, className }: { slug: string; className?: str
       <PillButton variant="outline" className={className} onClick={() => setOpen(true)}>
         Share
       </PillButton>
-      {open && <ShareDialog slug={slug} onClose={() => setOpen(false)} />}
+      {open && <ShareDialog slug={slug} assetUrl={assetUrl} onClose={() => setOpen(false)} />}
     </>
   );
 }

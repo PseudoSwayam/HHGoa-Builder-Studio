@@ -150,7 +150,7 @@ export function SuccessScreen({ result, onCreateAnother }: SuccessScreenProps) {
         </motion.div>
       </main>
 
-      {showShare && <ShareDialog slug={result.slug} onClose={() => setShowShare(false)} />}
+      {showShare && <ShareDialog slug={result.slug} assetUrl={result.assetUrl} onClose={() => setShowShare(false)} />}
       {showDownload && <DownloadDialog assetUrl={result.assetUrl} onClose={() => setShowDownload(false)} />}
     </div>
   );
